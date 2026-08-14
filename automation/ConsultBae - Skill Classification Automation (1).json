@@ -1,0 +1,213 @@
+{
+  "name": "ConsultBae - Skill Classification Automation",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -608,
+        0
+      ],
+      "id": "09fd6175-9cb0-46f2-bd27-1fea9e65615c",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "http://127.0.0.1:5001/people",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -400,
+        0
+      ],
+      "id": "c06e169c-a930-4b66-a212-628350f20b4c",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nreturn items.map(item => {\n  const data = item.json;\n\n  const skills = (data.skills || \"\")\n    .split(\",\")\n    .map(s => s.trim().toLowerCase())\n    .filter(Boolean);\n\n  let category = \"Other\";\n\n  if (skills.some(s =>\n    [\"python\", \"pandas\", \"numpy\", \"scikit-learn\", \"tensorflow\", \"pytorch\", \"machine learning\"].includes(s)\n  )) {\n    category = \"Data Science / ML\";\n  } \n  else if (skills.some(s =>\n    [\"fastapi\", \"flask\", \"django\", \"rest apis\", \"sql\", \"mysql\", \"mongodb\"].includes(s)\n  )) {\n    category = \"Backend Development\";\n  } \n  else if (skills.some(s =>\n    [\"react\", \"javascript\", \"html\", \"css\"].includes(s)\n  )) {\n    category = \"Frontend Development\";\n  } \n  else if (skills.some(s =>\n    [\"n8n\", \"zapier\", \"web scraping\", \"selenium\"].includes(s)\n  )) {\n    category = \"Automation\";\n  }\n\n  return {\n    json: {\n      ...data,\n      category: category\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -192,
+        0
+      ],
+      "id": "969fdcd0-ebbf-492c-b6f2-1252aa241fbc",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1_x1CqYT7B4hi_XtBf1tYfeqnCnYAUqCiLlAOsTrNVyk",
+          "mode": "list",
+          "cachedResultName": "ConsultBae Skill Classification",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_x1CqYT7B4hi_XtBf1tYfeqnCnYAUqCiLlAOsTrNVyk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1393239624,
+          "mode": "list",
+          "cachedResultName": "ClassifiedData",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_x1CqYT7B4hi_XtBf1tYfeqnCnYAUqCiLlAOsTrNVyk/edit#gid=1393239624"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "city",
+              "displayName": "city",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "skills",
+              "displayName": "skills",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "category",
+              "displayName": "category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        32,
+        0
+      ],
+      "id": "fb8e0ba0-0c01-4a74-b29a-35d03eb86392",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "k4FzhR3WfLvmVdbv",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "9421d988-c5e3-451b-b86d-c2bb703b8740",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "93121ba7fb68335fe09b9ef78a3e64db28446cf7ebcc204334b3c04c5c794dce"
+  },
+  "nodeGroups": [],
+  "id": "8UB51U4cBX41qWZG",
+  "tags": []
+}

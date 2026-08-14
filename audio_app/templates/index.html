@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>
+        ConsultBae Audio Collection
+    </title>
+
+
+    <style>
+
+        body {
+
+            font-family: Arial, sans-serif;
+
+            max-width: 1100px;
+
+            margin: 40px auto;
+
+            padding: 20px;
+
+            background: #f4f4f4;
+
+        }
+
+
+        .card {
+
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 12px;
+
+            margin-bottom: 25px;
+
+            box-shadow:
+                0 2px 10px
+                rgba(0,0,0,0.08);
+
+        }
+
+
+        h1 {
+
+            margin-top: 0;
+
+        }
+
+
+        input {
+
+            width: 100%;
+
+            padding: 12px;
+
+            margin-top: 7px;
+
+            margin-bottom: 18px;
+
+            box-sizing: border-box;
+
+        }
+
+
+        button {
+
+            width: 100%;
+
+            padding: 12px;
+
+            background: black;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+        }
+
+
+        button:hover {
+
+            background: #333;
+
+        }
+
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+        }
+
+
+        th,
+        td {
+
+            padding: 12px;
+
+            border-bottom:
+                1px solid #ddd;
+
+            text-align: left;
+
+        }
+
+
+        audio {
+
+            width: 220px;
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- UPLOAD FORM -->
+
+<div class="card">
+
+    <h1>
+        Audio Collection App
+    </h1>
+
+
+    <p>
+        Submit an audio recording
+        and view its properties.
+    </p>
+
+
+    <form
+        action="/submit"
+        method="POST"
+        enctype="multipart/form-data"
+    >
+
+
+        <label>
+            Name
+        </label>
+
+        <input
+            type="text"
+            name="name"
+            placeholder="Enter your name"
+            required
+        >
+
+
+        <label>
+            Phone Number
+        </label>
+
+        <input
+            type="text"
+            name="phone"
+            placeholder="Enter phone number"
+            required
+        >
+
+
+        <label>
+            Audio File
+        </label>
+
+        <input
+            type="file"
+            name="audio"
+            accept=".wav,.mp3,.m4a,.ogg,.webm,.flac"
+            required
+        >
+
+
+        <button type="submit">
+            Submit Audio
+        </button>
+
+
+    </form>
+
+</div>
+
+
+<!-- SUBMISSIONS -->
+
+<div class="card">
+
+    <h2>
+        All Submissions
+    </h2>
+
+
+    <table>
+
+        <tr>
+
+            <th>Name</th>
+
+            <th>Phone</th>
+
+            <th>Audio</th>
+
+            <th>Duration</th>
+
+            <th>Sample Rate</th>
+
+            <th>Bitrate</th>
+
+            <th>Loudness</th>
+
+        </tr>
+
+
+        {% for item in submissions %}
+
+        <tr>
+
+            <td>
+                {{ item.name }}
+            </td>
+
+
+            <td>
+                {{ item.phone }}
+            </td>
+
+
+            <td>
+
+                <audio controls preload="metadata">
+
+                    <source
+                        src="{{ url_for(
+                            'uploaded_file',
+                            filename=item.filename
+                        ) }}"
+                    >
+
+                    Your browser does not support
+                    audio playback.
+
+                </audio>
+
+            </td>
+
+
+            <td>
+
+                {{ "%.2f"|format(
+                    item.duration or 0
+                ) }}
+
+                sec
+
+            </td>
+
+
+            <td>
+
+                {{ "%.2f"|format(
+                    item.sample_rate or 0
+                ) }}
+
+                kHz
+
+            </td>
+
+
+            <td>
+
+                {{ "%.2f"|format(
+                    item.bitrate or 0
+                ) }}
+
+                kbps
+
+            </td>
+
+
+            <td>
+
+                {{ "%.2f"|format(
+                    item.loudness or 0
+                ) }}
+
+                dB
+
+            </td>
+
+        </tr>
+
+        {% else %}
+
+        <tr>
+
+            <td colspan="7">
+                No submissions yet.
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+
+    </table>
+
+</div>
+
+
+</body>
+
+</html>
